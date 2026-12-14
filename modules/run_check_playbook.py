@@ -1,7 +1,7 @@
 import logging
 
 from argo_automation_cpas.config import get_settings
-from argo_automation_cpas.ansible_module import AnsibleModule
+from argo_automation_cpas.monitoring_playbook import AnsibleModule, NewTenantEntryInfo
 
 LOG = logging.getLogger(__name__)
 
