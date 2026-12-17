@@ -192,6 +192,7 @@ class MonboxGit:
         playbook_instance = MonitoringPlaybook()
         playbook_instance.set_update_backend(True)
         playbook_instance.set_limit(['sensu-backend'])
+        playbook_instance.set_private_key(self.settings.ansible.ssh_private_key)
 
         for tenant in self.new_tenant_entries:
             playbook_instance.put_add_tenant(
@@ -212,6 +213,7 @@ class MonboxGit:
         playbook_instance = MonitoringPlaybook()
         playbook_instance.set_update_agent(True)
         playbook_instance.set_limit(['sensu-agent'])
+        playbook_instance.set_private_key(self.settings.ansible.ssh_private_key)
         
         for tenant in self.new_tenant_entries:
             playbook_instance.put_add_tenant(

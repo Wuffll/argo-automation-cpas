@@ -181,8 +181,6 @@ class Application:
         all_tenants_inited = False
         inited_tenants = []
         for i in range(monbox_init_check_counter):
-            await asyncio.sleep(monbox_init_check_interval)
-
             LOG.info(f"Monbox init check #{i + 1}")
 
             (
@@ -194,6 +192,8 @@ class Application:
                 break
 
             LOG.info("Waiting for monbox to successfully init on all tenants")
+
+            await asyncio.sleep(monbox_init_check_interval)
 
         if not all_tenants_inited:
             LOG.warning("Some tenants weren't able to initialize monitoring box!")
